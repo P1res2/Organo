@@ -1,0 +1,29 @@
+.footer {
+  height: 120px;
+  background-color: #5068F1;
+  text-align: center;
+  justify-content: space-around;
+  align-items: center;
+  display: flex;
+}
+
+.footer .logo img {
+  height: 40px;
+}
+
+.footer .social-medias {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.footer .social-medias img {
+  width: 18px;
+  height: auto;
+  cursor: pointer;
+}
+
+.footer .text p {
+  color: #fff;
+  font-weight: 500;
+}
