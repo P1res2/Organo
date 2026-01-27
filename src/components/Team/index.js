@@ -1,26 +1,39 @@
 import Colaborador from "../Colaborador";
 import "./Team.css";
 
-const Team = (props) => {
-  const css = { backgroundColor: props.secondaryColor };
+const Team = ({ team, colaboradores, onDelete, changeColor, onFavorite }) => {
+  const teamCss = {
+    backgroundImage: "url(/images/fundo.png)",
+    backgroundColor: team.color + 40,
+  };
 
-  return (
-    props.colaboradores.length > 0 ? <section className="team" style={css}>
-      <h3 style={{ borderColor: props.primaryColor }}>{props.nome}</h3>
+  return colaboradores.length > 0 ? (
+    <section className="team" style={teamCss}>
+      <input
+        value={team.color}
+        onChange={(event) => changeColor(event.target.value, team.id)}
+        type="color"
+        className="input-color"
+      />
+
+      <h3 style={{ borderColor: team.color }}>{team.name}</h3>
 
       <div className="colaboradores">
-        {props.colaboradores.map((colaborador) => (
-          <Colaborador
-            key={colaborador.nome}
-            nome={colaborador.nome}
-            cargo={colaborador.cargo}
-            imagem={colaborador.imagem}
-            backgroundColor={props.primaryColor}
-          />
-        ))}
+        {colaboradores.map((colaborador) => {
+          return (
+            <Colaborador
+              key={colaborador.nome}
+              colaborador={colaborador}
+              backgroundColor={team.color}
+              onDelete={onDelete}
+              onFavorite={onFavorite}
+            />
+          );
+        })}
       </div>
     </section>
-    : ""
+  ) : (
+    ""
   );
 };
 

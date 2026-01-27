@@ -3,59 +3,111 @@ import Banner from "./components/Banner";
 import Form from "./components/Form";
 import Team from "./components/Team";
 import Footer from "./components/Footer";
+import { v4 as uuidv4 } from "uuid";
 
 function App() {
-  const teams = [
+  const [teams, setTeams] = useState([
     {
+      id: uuidv4(),
       name: "Programação",
-      primaryColor: "#82CFFA",
-      secondaryColor: "#E8F8FF",
+      color: "#82cefa",
     },
     {
+      id: uuidv4(),
       name: "Valorant",
-      primaryColor: "#E06B69",
-      secondaryColor: "#FDE7E8",
+      color: "#E06B69",
     },
     {
+      id: uuidv4(),
       name: "CS 2",
-      primaryColor: "#FFBA05",
-      secondaryColor: "#FFF5D9",
+      color: "#FFBA05",
     },
     {
+      id: uuidv4(),
       name: "Minecraft",
-      primaryColor: "#57C278",
-      secondaryColor: "#D9F7E9",
+      color: "#57C278",
+    },
+  ]);
+
+  const inicial = [
+    {
+      id: uuidv4(),
+      nome: "Gabriel Pires",
+      cargo: "Estágiario",
+      imagem: "https://github.com/p1res2.png",
+      time: "Programação",
+      favorito: false,
     },
   ];
 
-  const [colaboradores, setColaboradores] = useState([]);
+  const [colaboradores, setColaboradores] = useState(inicial);
 
   const onCreateColaborador = (colaborador) => {
     setColaboradores([...colaboradores, colaborador]);
   };
 
+  const onCreateTeam = (team) => {
+    setTeams([...teams, team]);
+  };
+
+  const deleteColaborador = (id) => {
+    const colaborador = colaboradores.find(
+      (colaborador) => colaborador.id === id,
+    );
+
+    if (!colaborador.favorito) {
+      setColaboradores(
+        colaboradores.filter((colaborador) => colaborador.id !== id),
+      );
+    }
+  };
+
+  const changeTeamColor = (color, id) => {
+    setTeams(
+      teams.map((team) => {
+        if (team.id === id) {
+          team.color = color;
+        }
+        return team;
+      }),
+    );
+  };
+
+  const favorite = (id) => {
+    setColaboradores(
+      colaboradores.map((colaborador) => {
+        if (colaborador.id === id) colaborador.favorito = !colaborador.favorito;
+        return colaborador;
+      }),
+    );
+  };
+
   return (
     <div className="App">
-      <Banner/>
+      <Banner />
 
       <Form
         teamNames={teams.map((team) => team.name)}
-        onCreate={(colaborador) => onCreateColaborador(colaborador)}
+        onCreateColaborador={(colaborador) => onCreateColaborador(colaborador)}
+        onCreateTeam={(team) => onCreateTeam(team)}
       />
 
-      {teams.map((team) => (
-        <Team
-          key={team.name}
-          nome={team.name}
-          primaryColor={team.primaryColor}
-          secondaryColor={team.secondaryColor}
-          colaboradores={colaboradores.filter(
-            (colaborador) => colaborador.time === team.name,
-          )}
-        />
-      ))}
+      <section className="teams">
+        {teams.map((team) => (
+          <Team
+            key={team.name}
+            team={team}
+            colaboradores={colaboradores.filter(
+              (colaborador) => colaborador.time === team.name,
+            )}
+            onDelete={deleteColaborador}
+            changeColor={changeTeamColor}
+            onFavorite={favorite}
+          />
+        ))}
+      </section>
 
-      <Footer/>
+      <Footer />
     </div>
   );
 }
